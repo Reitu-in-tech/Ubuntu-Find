@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Report Found Item</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="navbar">
+      <div>Report Found Item</div>
+      <a href="index.html">Home</a>
+    </div>
+
+    <div class="container">
+      <h1>Report Found Item</h1>
+
+      <form id="foundForm">
+        <input
+          type="text"
+          id="title"
+          placeholder="Item Name"
+          required
+        /><br /><br />
+
+        <textarea id="description" placeholder="Description"></textarea
+        ><br /><br />
+
+        <input
+          type="text"
+          id="location"
+          placeholder="Location"
+          required
+        /><br /><br />
+
+        <input
+          type="text"
+          id="contact"
+          placeholder="Contact Number"
+          required
+        /><br /><br />
+
+        <button type="submit">Submit Found Item</button>
+      </form>
+
+      <p id="message"></p>
+
+      <script src="js/found.js"></script>
+    </div>
+  </body>
+</html>
