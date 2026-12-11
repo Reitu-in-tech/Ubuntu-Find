@@ -1,28 +1,373 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <title>Dashboard</title>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dashboard | Ubuntu Find</title>
+
     <link rel="stylesheet" href="css/style.css" />
   </head>
+
   <body>
-    <div class="navbar">
-      <div>Dashboard</div>
-      <div>
-        <a href="index.html">Home</a>
-        <a href="lost.html">Lost</a>
-        <a href="found.html">Found</a>
-        <a href="search.html">Search</a>
+    <!-- =========================================
+     SIDEBAR
+========================================= -->
+
+    <aside class="sidebar">
+      <a href="dashboard.html" class="logo">
+        <div class="logo-icon">🔎</div>
+
+        Ubuntu <span>Find</span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="active"> 🏠 Dashboard </a>
+
+        <a href="lost.html"> 📦 Lost Items </a>
+
+        <a href="found.html"> 🔎 Found Items </a>
+
+        <a href="search.html"> 🔍 Search </a>
+
+        <a href="#"> 💬 Messages </a>
+
+        <a href="#"> 👤 Profile </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <nav class="sidebar-nav">
+          <a href="#"> ⚙️ Settings </a>
+
+          <a href="index.html" class="logout"> 🚪 Logout </a>
+        </nav>
       </div>
+    </aside>
+
+    <!-- =========================================
+     MAIN APPLICATION
+========================================= -->
+
+    <div class="app">
+      <!-- TOP BAR -->
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu">☰</button>
+
+          <div>
+            <strong> Dashboard </strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span> 🔔 </span>
+
+          <div class="profile-mini">
+            <div class="avatar">PS</div>
+
+            <div>
+              <div class="profile-name">Pule Sethabane</div>
+
+              <div class="profile-role">User</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- =====================================
+         PAGE CONTENT
+    ====================================== -->
+
+      <main class="page">
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Welcome back, Pule 👋</h1>
+
+            <p class="page-subtitle">Here's what's happening on Ubuntu Find.</p>
+          </div>
+
+          <div>
+            <a href="lost.html" class="btn btn-primary"> + Report Lost Item </a>
+          </div>
+        </div>
+
+        <!-- =================================
+             STATISTICS
+        ================================== -->
+
+        <section class="stats-grid">
+          <!-- Lost -->
+
+          <div class="stat-card">
+            <div
+              class="stat-icon red"
+              style="background: #fee2e2; color: #dc2626"
+            >
+              📦
+            </div>
+
+            <div>
+              <div class="stat-number">12</div>
+
+              <div class="stat-label">Lost Items</div>
+            </div>
+          </div>
+
+          <!-- Found -->
+
+          <div class="stat-card">
+            <div class="stat-icon green">🔎</div>
+
+            <div>
+              <div class="stat-number">8</div>
+
+              <div class="stat-label">Found Items</div>
+            </div>
+          </div>
+
+          <!-- Recovered -->
+
+          <div class="stat-card">
+            <div class="stat-icon blue">🤝</div>
+
+            <div>
+              <div class="stat-number">5</div>
+
+              <div class="stat-label">Items Recovered</div>
+            </div>
+          </div>
+
+          <!-- Active -->
+
+          <div class="stat-card">
+            <div class="stat-icon purple">📋</div>
+
+            <div>
+              <div class="stat-number">15</div>
+
+              <div class="stat-label">Active Reports</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================
+             DASHBOARD CONTENT
+        ================================== -->
+
+        <section class="dashboard-grid">
+          <!-- =================================
+                 RECENT LOST ITEMS
+            ================================== -->
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Recent Lost Items</div>
+
+              <a
+                href="lost.html"
+                style="color: #16a34a; font-size: 12px; font-weight: 600"
+              >
+                View all
+              </a>
+            </div>
+
+            <div class="card-body">
+              <div class="item-list">
+                <!-- ITEM 1 -->
+
+                <div class="item-row">
+                  <div class="item-image">📱</div>
+
+                  <div class="item-info">
+                    <div class="item-name">Samsung Galaxy A54</div>
+
+                    <div class="item-meta">Electronics</div>
+
+                    <div class="item-location">📍 UJ APK Campus</div>
+                  </div>
+
+                  <span class="badge badge-lost"> Lost </span>
+                </div>
+
+                <!-- ITEM 2 -->
+
+                <div class="item-row">
+                  <div class="item-image">🎒</div>
+
+                  <div class="item-info">
+                    <div class="item-name">Black Backpack</div>
+
+                    <div class="item-meta">Bags</div>
+
+                    <div class="item-location">📍 Braamfontein</div>
+                  </div>
+
+                  <span class="badge badge-lost"> Lost </span>
+                </div>
+
+                <!-- ITEM 3 -->
+
+                <div class="item-row">
+                  <div class="item-image">🔑</div>
+
+                  <div class="item-info">
+                    <div class="item-name">House Keys</div>
+
+                    <div class="item-meta">Personal</div>
+
+                    <div class="item-location">📍 Johannesburg CBD</div>
+                  </div>
+
+                  <span class="badge badge-lost"> Lost </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- =================================
+                 RECENT FOUND ITEMS
+            ================================== -->
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Recent Found Items</div>
+
+              <a
+                href="found.html"
+                style="color: #16a34a; font-size: 12px; font-weight: 600"
+              >
+                View all
+              </a>
+            </div>
+
+            <div class="card-body">
+              <div class="item-list">
+                <!-- ITEM 1 -->
+
+                <div class="item-row">
+                  <div class="item-image">🎧</div>
+
+                  <div class="item-info">
+                    <div class="item-name">Wireless Headphones</div>
+
+                    <div class="item-meta">Electronics</div>
+
+                    <div class="item-location">📍 Sandton City</div>
+                  </div>
+
+                  <span class="badge badge-found"> Found </span>
+                </div>
+
+                <!-- ITEM 2 -->
+
+                <div class="item-row">
+                  <div class="item-image">💳</div>
+
+                  <div class="item-info">
+                    <div class="item-name">Bank Card</div>
+
+                    <div class="item-meta">Personal</div>
+
+                    <div class="item-location">📍 Rosebank</div>
+                  </div>
+
+                  <span class="badge badge-found"> Found </span>
+                </div>
+
+                <!-- ITEM 3 -->
+
+                <div class="item-row">
+                  <div class="item-image">👓</div>
+
+                  <div class="item-info">
+                    <div class="item-name">Black Eyeglasses</div>
+
+                    <div class="item-meta">Personal</div>
+
+                    <div class="item-location">📍 Braamfontein</div>
+                  </div>
+
+                  <span class="badge badge-found"> Found </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================
+             QUICK ACTIONS
+        ================================== -->
+
+        <section style="margin-top: 25px">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Quick Actions</div>
+            </div>
+
+            <div class="card-body">
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                  gap: 12px;
+                "
+              >
+                <a href="lost.html" class="btn btn-primary">
+                  📦 Report Lost Item
+                </a>
+
+                <a href="found.html" class="btn btn-outline">
+                  🔎 Report Found Item
+                </a>
+
+                <a href="search.html" class="btn btn-secondary">
+                  🔍 Search Items
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
 
-    <div class="container">
-      <h1>All Lost Items</h1>
-      <div id="lostItems"></div>
+    <!-- =========================================
+     MOBILE BOTTOM NAVIGATION
+========================================= -->
 
-      <h1>All Found Items</h1>
-      <div id="foundItems"></div>
-    </div>
+    <nav class="mobile-bottom-nav">
+      <a href="dashboard.html" class="active">
+        <span class="nav-icon"> 🏠 </span>
 
-    <script src="js/dashboard.js"></script>
+        <span> Home </span>
+      </a>
+
+      <a href="lost.html">
+        <span class="nav-icon"> 📦 </span>
+
+        <span> Lost </span>
+      </a>
+
+      <a href="found.html">
+        <span class="nav-icon"> 🔎 </span>
+
+        <span> Found </span>
+      </a>
+
+      <a href="search.html">
+        <span class="nav-icon"> 🔍 </span>
+
+        <span> Search </span>
+      </a>
+
+      <a href="#">
+        <span class="nav-icon"> 👤 </span>
+
+        <span> Profile </span>
+      </a>
+    </nav>
   </body>
 </html>

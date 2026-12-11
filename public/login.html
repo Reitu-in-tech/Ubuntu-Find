@@ -1,39 +1,173 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <title>Login</title>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Login | Ubuntu Find</title>
+
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/login.css" />
   </head>
-  <body>
-    <div class="navbar">
-      <div>Login</div>
-      <a href="index.html">Home</a>
-    </div>
 
-    <div class="container">
-      <h1>Login</h1>
+  <body class="login-page">
+    <!-- BACKGROUND DECORATION -->
 
-      <form id="loginForm">
-        <input
-          type="email"
-          id="email"
-          placeholder="Email"
-          required
-        /><br /><br />
+    <div class="login-decoration login-decoration-one"></div>
+    <div class="login-decoration login-decoration-two"></div>
 
-        <input
-          type="password"
-          id="password"
-          placeholder="Password"
-          required
-        /><br /><br />
+    <!-- HEADER -->
 
-        <button type="submit">Login</button>
-      </form>
+    <header class="login-header">
+      <a href="index.html" class="login-logo">
+        <div class="login-logo-icon">🔎</div>
 
-      <p id="message"></p>
+        <span>Ubuntu</span> Find
+      </a>
+    </header>
 
-      <script src="js/login.js"></script>
-    </div>
+    <!-- LOGIN AREA -->
+
+    <main class="login-main">
+      <div class="login-card">
+        <!-- LOGO ICON -->
+
+        <div class="login-welcome-icon">👋</div>
+
+        <!-- TITLE -->
+
+        <h1>Welcome back</h1>
+
+        <p class="login-subtitle">Sign in to continue to Ubuntu Find.</p>
+
+        <!-- FORM -->
+
+        <form id="loginForm">
+          <!-- EMAIL -->
+
+          <div class="login-form-group">
+            <label for="email"> Email address </label>
+
+            <div class="login-input-wrapper">
+              <span class="input-icon"> ✉️ </span>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- PASSWORD -->
+
+          <div class="login-form-group">
+            <div class="password-heading">
+              <label for="password"> Password </label>
+
+              <a href="#" class="forgot-password"> Forgot password? </a>
+            </div>
+
+            <div class="login-input-wrapper">
+              <span class="input-icon"> 🔒 </span>
+
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+
+              <button
+                type="button"
+                class="show-password"
+                id="togglePassword"
+                aria-label="Show password"
+              >
+                👁️
+              </button>
+            </div>
+          </div>
+
+          <!-- REMEMBER ME -->
+
+          <div class="login-options">
+            <label class="remember-option">
+              <input type="checkbox" id="rememberMe" />
+
+              <span> Remember me </span>
+            </label>
+          </div>
+
+          <!-- MESSAGE -->
+
+          <div
+            id="loginMessage"
+            class="login-message"
+            style="display: none"
+          ></div>
+
+          <!-- LOGIN BUTTON -->
+
+          <button type="submit" class="login-button" id="loginButton">
+            <span> Login </span>
+
+            <span class="login-arrow"> → </span>
+          </button>
+        </form>
+
+        <!-- DIVIDER -->
+
+        <div class="login-divider">
+          <span> OR </span>
+        </div>
+
+        <!-- REGISTER -->
+
+        <p class="register-prompt">
+          Don't have an account?
+
+          <a href="register.html"> Create an account </a>
+        </p>
+      </div>
+
+      <!-- BACK HOME -->
+
+      <a href="index.html" class="login-back-home"> ← Back to Ubuntu Find </a>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="login-footer">
+      <p>© 2026 Ubuntu Find. Connecting people with their belongings.</p>
+    </footer>
+
+    <script src="js/login.js"></script>
+
+    <!-- PASSWORD TOGGLE -->
+
+    <script>
+      const togglePassword = document.getElementById("togglePassword");
+
+      const password = document.getElementById("password");
+
+      togglePassword.addEventListener("click", () => {
+        if (password.type === "password") {
+          password.type = "text";
+
+          togglePassword.textContent = "🙈";
+        } else {
+          password.type = "password";
+
+          togglePassword.textContent = "👁️";
+        }
+      });
+    </script>
   </body>
 </html>

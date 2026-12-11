@@ -1,41 +1,243 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <title>Register</title>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Create Account | Ubuntu Find</title>
+
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/register.css" />
   </head>
-  <body>
-    <div class="navbar">
-      <div>Register</div>
-      <a href="index.html">Home</a>
-    </div>
 
-    <div class="container">
-      <h1>Register</h1>
+  <body class="register-page">
+    <!-- BACKGROUND DECORATION -->
 
-      <form id="registerForm">
-        <input type="text" id="name" placeholder="Name" required /><br /><br />
+    <div class="register-decoration register-decoration-one"></div>
+    <div class="register-decoration register-decoration-two"></div>
 
-        <input
-          type="email"
-          id="email"
-          placeholder="Email"
-          required
-        /><br /><br />
+    <!-- HEADER -->
 
-        <input
-          type="password"
-          id="password"
-          placeholder="Password"
-          required
-        /><br /><br />
+    <header class="register-header">
+      <a href="index.html" class="register-logo">
+        <div class="register-logo-icon">🔎</div>
 
-        <button type="submit">Register</button>
-      </form>
+        <span>Ubuntu</span> Find
+      </a>
+    </header>
 
-      <p id="message"></p>
+    <!-- REGISTER AREA -->
 
-      <script src="js/register.js"></script>
-    </div>
+    <main class="register-main">
+      <div class="register-card">
+        <!-- ICON -->
+
+        <div class="register-welcome-icon">📝</div>
+
+        <!-- TITLE -->
+
+        <h1>Create your account</h1>
+
+        <p class="register-subtitle">
+          Join Ubuntu Find and help reconnect people with their belongings.
+        </p>
+
+        <!-- REGISTER FORM -->
+
+        <form id="registerForm">
+          <!-- NAME -->
+
+          <div class="register-form-group">
+            <label for="name"> Full name </label>
+
+            <div class="register-input-wrapper">
+              <span class="input-icon"> 👤 </span>
+
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- EMAIL -->
+
+          <div class="register-form-group">
+            <label for="email"> Email address </label>
+
+            <div class="register-input-wrapper">
+              <span class="input-icon"> ✉️ </span>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- PASSWORD -->
+
+          <div class="register-form-group">
+            <label for="password"> Password </label>
+
+            <div class="register-input-wrapper">
+              <span class="input-icon"> 🔒 </span>
+
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                required
+              />
+
+              <button
+                type="button"
+                class="show-password"
+                id="togglePassword"
+                aria-label="Show password"
+              >
+                👁️
+              </button>
+            </div>
+          </div>
+
+          <!-- CONFIRM PASSWORD -->
+
+          <div class="register-form-group">
+            <label for="confirmPassword"> Confirm password </label>
+
+            <div class="register-input-wrapper">
+              <span class="input-icon"> 🔐 </span>
+
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Confirm your password"
+                autocomplete="new-password"
+                required
+              />
+
+              <button
+                type="button"
+                class="show-password"
+                id="toggleConfirmPassword"
+                aria-label="Show password"
+              >
+                👁️
+              </button>
+            </div>
+          </div>
+
+          <!-- TERMS -->
+
+          <div class="terms-option">
+            <label>
+              <input type="checkbox" id="terms" required />
+
+              <span>
+                I agree to the
+                <a href="#"> Terms & Conditions </a>
+              </span>
+            </label>
+          </div>
+
+          <!-- MESSAGE -->
+
+          <div
+            id="registerMessage"
+            class="register-message"
+            style="display: none"
+          ></div>
+
+          <!-- BUTTON -->
+
+          <button type="submit" class="register-button" id="registerButton">
+            <span> Create Account </span>
+
+            <span class="register-arrow"> → </span>
+          </button>
+        </form>
+
+        <!-- DIVIDER -->
+
+        <div class="register-divider">
+          <span> OR </span>
+        </div>
+
+        <!-- LOGIN -->
+
+        <p class="login-prompt">
+          Already have an account?
+
+          <a href="login.html"> Login </a>
+        </p>
+      </div>
+
+      <!-- BACK HOME -->
+
+      <a href="index.html" class="register-back-home">
+        ← Back to Ubuntu Find
+      </a>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="register-footer">
+      <p>© 2026 Ubuntu Find. Connecting people with their belongings.</p>
+    </footer>
+
+    <!-- EXISTING JAVASCRIPT -->
+
+    <script src="js/register.js"></script>
+
+    <!-- PASSWORD TOGGLES -->
+
+    <script>
+      const togglePassword = document.getElementById("togglePassword");
+
+      const password = document.getElementById("password");
+
+      const toggleConfirmPassword = document.getElementById(
+        "toggleConfirmPassword",
+      );
+
+      const confirmPassword = document.getElementById("confirmPassword");
+
+      togglePassword.addEventListener("click", () => {
+        if (password.type === "password") {
+          password.type = "text";
+
+          togglePassword.textContent = "🙈";
+        } else {
+          password.type = "password";
+
+          togglePassword.textContent = "👁️";
+        }
+      });
+
+      toggleConfirmPassword.addEventListener("click", () => {
+        if (confirmPassword.type === "password") {
+          confirmPassword.type = "text";
+
+          toggleConfirmPassword.textContent = "🙈";
+        } else {
+          confirmPassword.type = "password";
+
+          toggleConfirmPassword.textContent = "👁️";
+        }
+      });
+    </script>
   </body>
 </html>

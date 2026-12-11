@@ -1,27 +1,487 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <title>Search Items</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Search Items | Ubuntu Find</title>
+
     <link rel="stylesheet" href="css/style.css" />
   </head>
+
   <body>
-    <div class="navbar">
-      <div>Search Items</div>
-      <a href="index.html">Home</a>
+    <!-- ================================
+         SIDEBAR
+    ================================= -->
+
+    <aside class="sidebar">
+      <a href="dashboard.html" class="logo">
+        <div class="logo-icon">🔎</div>
+        Ubuntu <span>Find</span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html"> 🏠 Dashboard </a>
+
+        <a href="lost.html"> 📦 Lost Items </a>
+
+        <a href="found.html"> 🔎 Found Items </a>
+
+        <a href="search.html" class="active"> 🔍 Search </a>
+
+        <a href="#"> 💬 Messages </a>
+
+        <a href="#"> 👤 Profile </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <nav class="sidebar-nav">
+          <a href="#"> ⚙️ Settings </a>
+
+          <a href="index.html"> 🚪 Logout </a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- ================================
+         MAIN APPLICATION
+    ================================= -->
+
+    <div class="app">
+      <!-- TOP BAR -->
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu">☰</button>
+
+          <strong> Search </strong>
+        </div>
+
+        <div class="topbar-right">
+          <span> 🔔 </span>
+
+          <div class="profile-mini">
+            <div class="avatar">PS</div>
+
+            <div>
+              <div class="profile-name">Pule Sethabane</div>
+
+              <div class="profile-role">User</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================================
+             PAGE CONTENT
+        ================================= -->
+
+      <main class="page">
+        <!-- HEADER -->
+
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Find an Item</h1>
+
+            <p class="page-subtitle">Search through lost and found reports.</p>
+          </div>
+        </div>
+
+        <!-- ================================
+                 SEARCH BOX
+            ================================= -->
+
+        <div class="search-hero">
+          <div class="search-hero-content">
+            <div class="search-icon">🔍</div>
+
+            <h2>What are you looking for?</h2>
+
+            <p>Search by item name, location or category.</p>
+
+            <div class="main-search">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="e.g. Samsung phone, backpack, keys..."
+              />
+
+              <button class="btn btn-primary" onclick="performSearch()">
+                Search
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================
+                 FILTERS
+            ================================= -->
+
+        <div class="card" style="margin-top: 25px">
+          <div class="card-header">
+            <div class="card-title">Filters</div>
+
+            <button
+              class="btn btn-secondary btn-small"
+              onclick="clearFilters()"
+            >
+              Clear Filters
+            </button>
+          </div>
+
+          <div class="card-body">
+            <div class="form-grid">
+              <!-- TYPE -->
+
+              <div class="form-group">
+                <label> Item Type </label>
+
+                <select id="itemType">
+                  <option value="">Lost & Found</option>
+
+                  <option value="lost">Lost Items</option>
+
+                  <option value="found">Found Items</option>
+                </select>
+              </div>
+
+              <!-- CATEGORY -->
+
+              <div class="form-group">
+                <label> Category </label>
+
+                <select id="searchCategory">
+                  <option value="">All Categories</option>
+
+                  <option value="electronics">Electronics</option>
+
+                  <option value="personal">Personal</option>
+
+                  <option value="bags">Bags</option>
+
+                  <option value="documents">Documents</option>
+
+                  <option value="clothing">Clothing</option>
+                </select>
+              </div>
+
+              <!-- LOCATION -->
+
+              <div class="form-group">
+                <label> Location </label>
+
+                <input
+                  type="text"
+                  id="searchLocation"
+                  placeholder="e.g. Johannesburg"
+                />
+              </div>
+
+              <!-- DATE -->
+
+              <div class="form-group">
+                <label> Date </label>
+
+                <select id="searchDate">
+                  <option value="">Any time</option>
+
+                  <option value="today">Today</option>
+
+                  <option value="week">This week</option>
+
+                  <option value="month">This month</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================
+                 SEARCH RESULTS
+            ================================= -->
+
+        <section style="margin-top: 30px">
+          <div class="section-heading">
+            <div>
+              <h2>Search Results</h2>
+
+              <p
+                id="resultMessage"
+                style="margin-top: 5px; color: #64748b; font-size: 13px"
+              >
+                Showing recent items
+              </p>
+            </div>
+
+            <span id="resultCount"> 6 items </span>
+          </div>
+
+          <!-- RESULTS -->
+
+          <div class="items-grid" id="searchResults">
+            <!-- RESULT 1 -->
+
+            <div
+              class="item-card"
+              data-type="lost"
+              data-name="Samsung Galaxy A54"
+              data-category="electronics"
+              data-location="UJ APK Campus"
+            >
+              <div class="item-card-image">📱</div>
+
+              <div class="item-card-content">
+                <span class="badge badge-lost"> Lost </span>
+
+                <h3>Samsung Galaxy A54</h3>
+
+                <p>Black Samsung Galaxy A54 lost near the main entrance.</p>
+
+                <div class="item-card-meta">
+                  <span> 📍 UJ APK Campus </span>
+
+                  <span> 📅 2 days ago </span>
+                </div>
+
+                <button
+                  class="btn btn-outline btn-small"
+                  onclick="viewSearchItem('Samsung Galaxy A54')"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <!-- RESULT 2 -->
+
+            <div
+              class="item-card"
+              data-type="found"
+              data-name="Wireless Headphones"
+              data-category="electronics"
+              data-location="Sandton City"
+            >
+              <div class="item-card-image">🎧</div>
+
+              <div class="item-card-content">
+                <span class="badge badge-found"> Found </span>
+
+                <h3>Wireless Headphones</h3>
+
+                <p>Black wireless headphones found near the food court.</p>
+
+                <div class="item-card-meta">
+                  <span> 📍 Sandton City </span>
+
+                  <span> 📅 Yesterday </span>
+                </div>
+
+                <button
+                  class="btn btn-outline btn-small"
+                  onclick="viewSearchItem('Wireless Headphones')"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <!-- RESULT 3 -->
+
+            <div
+              class="item-card"
+              data-type="lost"
+              data-name="Black Backpack"
+              data-category="bags"
+              data-location="Braamfontein"
+            >
+              <div class="item-card-image">🎒</div>
+
+              <div class="item-card-content">
+                <span class="badge badge-lost"> Lost </span>
+
+                <h3>Black Backpack</h3>
+
+                <p>
+                  Black backpack containing university books and stationery.
+                </p>
+
+                <div class="item-card-meta">
+                  <span> 📍 Braamfontein </span>
+
+                  <span> 📅 3 days ago </span>
+                </div>
+
+                <button
+                  class="btn btn-outline btn-small"
+                  onclick="viewSearchItem('Black Backpack')"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <!-- RESULT 4 -->
+
+            <div
+              class="item-card"
+              data-type="found"
+              data-name="Black Eyeglasses"
+              data-category="personal"
+              data-location="Braamfontein"
+            >
+              <div class="item-card-image">👓</div>
+
+              <div class="item-card-content">
+                <span class="badge badge-found"> Found </span>
+
+                <h3>Black Eyeglasses</h3>
+
+                <p>Black eyeglasses found near a university building.</p>
+
+                <div class="item-card-meta">
+                  <span> 📍 Braamfontein </span>
+
+                  <span> 📅 3 days ago </span>
+                </div>
+
+                <button
+                  class="btn btn-outline btn-small"
+                  onclick="viewSearchItem('Black Eyeglasses')"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <!-- RESULT 5 -->
+
+            <div
+              class="item-card"
+              data-type="lost"
+              data-name="House Keys"
+              data-category="personal"
+              data-location="Johannesburg CBD"
+            >
+              <div class="item-card-image">🔑</div>
+
+              <div class="item-card-content">
+                <span class="badge badge-lost"> Lost </span>
+
+                <h3>House Keys</h3>
+
+                <p>Set of three keys attached to a small blue keyring.</p>
+
+                <div class="item-card-meta">
+                  <span> 📍 Johannesburg CBD </span>
+
+                  <span> 📅 4 days ago </span>
+                </div>
+
+                <button
+                  class="btn btn-outline btn-small"
+                  onclick="viewSearchItem('House Keys')"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <!-- RESULT 6 -->
+
+            <div
+              class="item-card"
+              data-type="found"
+              data-name="Bank Card"
+              data-category="personal"
+              data-location="Rosebank"
+            >
+              <div class="item-card-image">💳</div>
+
+              <div class="item-card-content">
+                <span class="badge badge-found"> Found </span>
+
+                <h3>Bank Card</h3>
+
+                <p>Bank card found outside a shopping centre.</p>
+
+                <div class="item-card-meta">
+                  <span> 📍 Rosebank </span>
+
+                  <span> 📅 2 days ago </span>
+                </div>
+
+                <button
+                  class="btn btn-outline btn-small"
+                  onclick="viewSearchItem('Bank Card')"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- NO RESULTS -->
+
+          <div
+            id="noResults"
+            class="card"
+            style="
+              display: none;
+              margin-top: 20px;
+              text-align: center;
+              padding: 50px 20px;
+            "
+          >
+            <div style="font-size: 45px">🔍</div>
+
+            <h3 style="margin-top: 15px">No items found</h3>
+
+            <p style="color: #64748b; margin-top: 8px">
+              Try another search term or change your filters.
+            </p>
+          </div>
+        </section>
+      </main>
     </div>
 
-    <div class="container">
-      <h1>Search Items</h1>
+    <!-- ================================
+         MOBILE NAVIGATION
+    ================================= -->
 
-      <input type="text" id="searchInput" placeholder="Search item name" />
+    <nav class="mobile-bottom-nav">
+      <a href="dashboard.html">
+        <span class="nav-icon"> 🏠 </span>
 
-      <button onclick="searchItems()">Search</button>
+        <span> Home </span>
+      </a>
 
-      <hr />
+      <a href="lost.html">
+        <span class="nav-icon"> 📦 </span>
 
-      <div id="results"></div>
+        <span> Lost </span>
+      </a>
 
-      <script src="js/search.js"></script>
-    </div>
+      <a href="found.html">
+        <span class="nav-icon"> 🔎 </span>
+
+        <span> Found </span>
+      </a>
+
+      <a href="search.html" class="active">
+        <span class="nav-icon"> 🔍 </span>
+
+        <span> Search </span>
+      </a>
+
+      <a href="#">
+        <span class="nav-icon"> 👤 </span>
+
+        <span> Profile </span>
+      </a>
+    </nav>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/search.js"></script>
   </body>
 </html>

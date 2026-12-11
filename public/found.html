@@ -1,49 +1,510 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <title>Report Found Item</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Found Items | Ubuntu Find</title>
+
     <link rel="stylesheet" href="css/style.css" />
   </head>
+
   <body>
-    <div class="navbar">
-      <div>Report Found Item</div>
-      <a href="index.html">Home</a>
+    <!-- ================================
+         SIDEBAR
+    ================================= -->
+
+    <aside class="sidebar">
+      <a href="dashboard.html" class="logo">
+        <div class="logo-icon">🔎</div>
+        Ubuntu <span>Find</span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html"> 🏠 Dashboard </a>
+
+        <a href="lost.html"> 📦 Lost Items </a>
+
+        <a href="found.html" class="active"> 🔎 Found Items </a>
+
+        <a href="search.html"> 🔍 Search </a>
+
+        <a href="#"> 💬 Messages </a>
+
+        <a href="#"> 👤 Profile </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <nav class="sidebar-nav">
+          <a href="#"> ⚙️ Settings </a>
+
+          <a href="index.html"> 🚪 Logout </a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- ================================
+         MAIN APPLICATION
+    ================================= -->
+
+    <div class="app">
+      <!-- ================================
+             TOP BAR
+        ================================= -->
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu">☰</button>
+
+          <strong> Found Items </strong>
+        </div>
+
+        <div class="topbar-right">
+          <span> 🔔 </span>
+
+          <div class="profile-mini">
+            <div class="avatar">PS</div>
+
+            <div>
+              <div class="profile-name">Pule Sethabane</div>
+
+              <div class="profile-role">User</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================================
+             PAGE CONTENT
+        ================================= -->
+
+      <main class="page">
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Found Items</h1>
+
+            <p class="page-subtitle">
+              Browse items that members of the community have found.
+            </p>
+          </div>
+
+          <a href="#report-found" class="btn btn-primary">
+            + Report Found Item
+          </a>
+        </div>
+
+        <!-- ================================
+                 SEARCH / FILTER
+            ================================= -->
+
+        <div class="card" style="margin-bottom: 25px">
+          <div class="card-body">
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 2fr 1fr 1fr auto;
+                gap: 12px;
+                align-items: end;
+              "
+            >
+              <!-- Search -->
+
+              <div class="form-group">
+                <label> Search </label>
+
+                <input
+                  type="text"
+                  id="foundSearch"
+                  placeholder="Search found items..."
+                />
+              </div>
+
+              <!-- Category -->
+
+              <div class="form-group">
+                <label> Category </label>
+
+                <select id="foundCategory">
+                  <option value="">All categories</option>
+
+                  <option value="electronics">Electronics</option>
+
+                  <option value="personal">Personal</option>
+
+                  <option value="bags">Bags</option>
+
+                  <option value="documents">Documents</option>
+
+                  <option value="clothing">Clothing</option>
+                </select>
+              </div>
+
+              <!-- Location -->
+
+              <div class="form-group">
+                <label> Location </label>
+
+                <input type="text" id="foundLocation" placeholder="Location" />
+              </div>
+
+              <!-- Search Button -->
+
+              <button class="btn btn-primary" onclick="filterFoundItems()">
+                Search
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================
+                 FOUND ITEMS
+            ================================= -->
+
+        <section>
+          <div class="section-heading">
+            <h2>Recently Found</h2>
+
+            <span> 8 items </span>
+          </div>
+
+          <div class="items-grid" id="foundItems">
+            <!-- ================================
+                         ITEM 1
+                    ================================= -->
+
+            <div
+              class="item-card"
+              data-name="Wireless Headphones"
+              data-category="electronics"
+              data-location="Sandton City"
+            >
+              <div class="item-card-image">🎧</div>
+
+              <div class="item-card-content">
+                <span class="badge badge-found"> Found </span>
+
+                <h3>Wireless Headphones</h3>
+
+                <p>Black wireless headphones found near the food court.</p>
+
+                <div class="item-card-meta">
+                  <span> 📍 Sandton City </span>
+
+                  <span> 📅 Yesterday </span>
+                </div>
+
+                <button
+                  class="btn btn-outline btn-small"
+                  onclick="viewFoundItem('Wireless Headphones')"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <!-- ================================
+                         ITEM 2
+                    ================================= -->
+
+            <div
+              class="item-card"
+              data-name="Bank Card"
+              data-category="personal"
+              data-location="Rosebank"
+            >
+              <div class="item-card-image">💳</div>
+
+              <div class="item-card-content">
+                <span class="badge badge-found"> Found </span>
+
+                <h3>Bank Card</h3>
+
+                <p>Bank card found outside a shopping centre.</p>
+
+                <div class="item-card-meta">
+                  <span> 📍 Rosebank </span>
+
+                  <span> 📅 2 days ago </span>
+                </div>
+
+                <button
+                  class="btn btn-outline btn-small"
+                  onclick="viewFoundItem('Bank Card')"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <!-- ================================
+                         ITEM 3
+                    ================================= -->
+
+            <div
+              class="item-card"
+              data-name="Black Eyeglasses"
+              data-category="personal"
+              data-location="Braamfontein"
+            >
+              <div class="item-card-image">👓</div>
+
+              <div class="item-card-content">
+                <span class="badge badge-found"> Found </span>
+
+                <h3>Black Eyeglasses</h3>
+
+                <p>Black eyeglasses found near a university building.</p>
+
+                <div class="item-card-meta">
+                  <span> 📍 Braamfontein </span>
+
+                  <span> 📅 3 days ago </span>
+                </div>
+
+                <button
+                  class="btn btn-outline btn-small"
+                  onclick="viewFoundItem('Black Eyeglasses')"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <!-- ================================
+                         ITEM 4
+                    ================================= -->
+
+            <div
+              class="item-card"
+              data-name="Student Notebook"
+              data-category="documents"
+              data-location="UJ APK Campus"
+            >
+              <div class="item-card-image">📓</div>
+
+              <div class="item-card-content">
+                <span class="badge badge-found"> Found </span>
+
+                <h3>Student Notebook</h3>
+
+                <p>Blue university notebook with handwritten notes inside.</p>
+
+                <div class="item-card-meta">
+                  <span> 📍 UJ APK Campus </span>
+
+                  <span> 📅 4 days ago </span>
+                </div>
+
+                <button
+                  class="btn btn-outline btn-small"
+                  onclick="viewFoundItem('Student Notebook')"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <!-- ================================
+                         ITEM 5
+                    ================================= -->
+
+            <div
+              class="item-card"
+              data-name="Car Keys"
+              data-category="personal"
+              data-location="Johannesburg CBD"
+            >
+              <div class="item-card-image">🔑</div>
+
+              <div class="item-card-content">
+                <span class="badge badge-found"> Found </span>
+
+                <h3>Car Keys</h3>
+
+                <p>Set of car keys found near a parking area.</p>
+
+                <div class="item-card-meta">
+                  <span> 📍 Johannesburg CBD </span>
+
+                  <span> 📅 5 days ago </span>
+                </div>
+
+                <button
+                  class="btn btn-outline btn-small"
+                  onclick="viewFoundItem('Car Keys')"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <!-- ================================
+                         ITEM 6
+                    ================================= -->
+
+            <div
+              class="item-card"
+              data-name="School Backpack"
+              data-category="bags"
+              data-location="Soweto"
+            >
+              <div class="item-card-image">🎒</div>
+
+              <div class="item-card-content">
+                <span class="badge badge-found"> Found </span>
+
+                <h3>School Backpack</h3>
+
+                <p>Dark blue backpack found at a public transport station.</p>
+
+                <div class="item-card-meta">
+                  <span> 📍 Soweto </span>
+
+                  <span> 📅 6 days ago </span>
+                </div>
+
+                <button
+                  class="btn btn-outline btn-small"
+                  onclick="viewFoundItem('School Backpack')"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================
+                 REPORT FOUND ITEM
+            ================================= -->
+
+        <section id="report-found" style="margin-top: 35px">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Report a Found Item</div>
+            </div>
+
+            <div class="card-body">
+              <form id="foundForm">
+                <div class="form-grid">
+                  <!-- Item Name -->
+
+                  <div class="form-group">
+                    <label> Item Name </label>
+
+                    <input
+                      type="text"
+                      id="foundItemName"
+                      placeholder="e.g. Black Samsung Phone"
+                      required
+                    />
+                  </div>
+
+                  <!-- Category -->
+
+                  <div class="form-group">
+                    <label> Category </label>
+
+                    <select id="foundItemCategory" required>
+                      <option value="">Select category</option>
+
+                      <option>Electronics</option>
+
+                      <option>Personal</option>
+
+                      <option>Bags</option>
+
+                      <option>Documents</option>
+
+                      <option>Clothing</option>
+                    </select>
+                  </div>
+
+                  <!-- Location -->
+
+                  <div class="form-group">
+                    <label> Location </label>
+
+                    <input
+                      type="text"
+                      id="foundItemLocation"
+                      placeholder="Where was it found?"
+                      required
+                    />
+                  </div>
+
+                  <!-- Date -->
+
+                  <div class="form-group">
+                    <label> Date Found </label>
+
+                    <input type="date" id="foundItemDate" required />
+                  </div>
+
+                  <!-- Description -->
+
+                  <div class="form-group form-full">
+                    <label> Description </label>
+
+                    <textarea
+                      id="foundItemDescription"
+                      rows="4"
+                      placeholder="Describe the item..."
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                  Submit Found Item
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
 
-    <div class="container">
-      <h1>Report Found Item</h1>
+    <!-- ================================
+         MOBILE BOTTOM NAVIGATION
+    ================================= -->
 
-      <form id="foundForm">
-        <input
-          type="text"
-          id="title"
-          placeholder="Item Name"
-          required
-        /><br /><br />
+    <nav class="mobile-bottom-nav">
+      <a href="dashboard.html">
+        <span class="nav-icon"> 🏠 </span>
 
-        <textarea id="description" placeholder="Description"></textarea
-        ><br /><br />
+        <span> Home </span>
+      </a>
 
-        <input
-          type="text"
-          id="location"
-          placeholder="Location"
-          required
-        /><br /><br />
+      <a href="lost.html">
+        <span class="nav-icon"> 📦 </span>
 
-        <input
-          type="text"
-          id="contact"
-          placeholder="Contact Number"
-          required
-        /><br /><br />
+        <span> Lost </span>
+      </a>
 
-        <button type="submit">Submit Found Item</button>
-      </form>
+      <a href="found.html" class="active">
+        <span class="nav-icon"> 🔎 </span>
 
-      <p id="message"></p>
+        <span> Found </span>
+      </a>
 
-      <script src="js/found.js"></script>
-    </div>
+      <a href="search.html">
+        <span class="nav-icon"> 🔍 </span>
+
+        <span> Search </span>
+      </a>
+
+      <a href="#">
+        <span class="nav-icon"> 👤 </span>
+
+        <span> Profile </span>
+      </a>
+    </nav>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/found.js"></script>
   </body>
 </html>
