@@ -511,6 +511,7 @@ app.delete("/api/items/:id", verifyItemOwnership, (req, res) => {
 // START SERVER
 // ========================================
 
-app.listen(5000, () => {
-    console.log("🚀 Ubuntu Find server running on http://localhost:5000");
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+    console.log(`🚀 Ubuntu Find server running on port ${PORT}`);
 });
